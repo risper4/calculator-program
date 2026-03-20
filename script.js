@@ -12,19 +12,21 @@
 
 function addition (num1,num2){
     const result = num1 + num2
-    history.value
+    saveTrackHistory(num1,num2,"+",result)
     return result
 }
 
 
 function subtraction (num1,num2){
     const result = num1 - num2
+    saveTrackHistory(num1,num2,"-",result)
     return result
 }
 
 
 function multiplication (num1,num2){
     const result = num1 * num2
+    saveTrackHistory(num1,num2,"*",result)
     return result
 }
 
@@ -34,8 +36,20 @@ function division (num1,num2){
         return console.log("Error")
     }
     const result = num1/num2
+    saveTrackHistory(num1,num2,"/",result)
     return result
 }
 
 
+const history = []
 
+function saveTrackHistory (num1,num2,operator,result){
+    history.pushState([
+        {
+            operands1 : "num1",
+            operands2 : "num2",
+            operator : "operator",
+            result : "result"
+        }
+    ])
+}
