@@ -33,7 +33,8 @@ function multiplication (num1,num2){
 
 function division (num1,num2){
     if (num2 === 0){
-        return console.log("Error")
+        console.log("Error")
+        return null
     }
     const result = num1/num2
     saveTrackHistory(num1,num2,"/",result)
@@ -41,15 +42,28 @@ function division (num1,num2){
 }
 
 
-const history = []
+let history = []
 
 function saveTrackHistory (num1,num2,operator,result){
-    history.pushState([
+    const save = history.push(
         {
-            operands1 : "num1",
-            operands2 : "num2",
-            operator : "operator",
-            result : "result"
+            operands1 : num1,
+            operands2 : num2,
+            operator : operator,
+            result : result
         }
-    ])
+    )
 }
+
+
+function display (){
+    history.forEach((element,index) => {
+        console.log(
+            `${index + 1}. ${element.operands1} ${element.operator} ${element.operands2} = ${element.result}`
+        );
+    });
+}
+
+addition(5,2)
+division(10/2)
+display()
